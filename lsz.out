@@ -1,0 +1,3 @@
+итого 20
+-rw-r--r--. 1 root root unconfined_u:object_r:httpd_sys_content_t:s0    27 ноя 18 21:13 index.html
+drwx------. 2 root root system_u:object_r:httpd_sys_content_t:s0     16384 ноя 18 18:52 lost+found

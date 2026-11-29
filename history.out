@@ -1,0 +1,194 @@
+    1  nmcli -t -f NAME,DEVICE,STATE con show
+    2  nmcli -f ipv4.method,ipv4.addresses con show enp0s3
+    3  ip a
+    4  ip route 
+    5  sudo hostnamectl set-hostname mephi-2026.domain.local
+    6  hostnamectl status
+    7  hostname -f
+    8  ping -c 4 8.8.8.8 > ~/ping.out
+    9  cat ./ping.out 
+   10  sudo dnf update -y
+   11  sudo dnf install -y nginx libcap-ng-utils
+   12  rpm -q nginx
+   13  rpm -q libcap-ng-utils
+   14  cd /tmp/
+   15  sudo dnf download tcpdump
+   16  ll -la ./*.rpm
+   17  sudo rpm -ivh /tmp/tcpdump-4.99.5-1.red80.x86_64.rpm 
+   18  cd ~
+   19  ll
+   20  dnf history  > ~/dnf.out
+   21  ll
+   22  sudo shutdown -P now
+   23  history
+   24  lsblk
+   25  sudo fdisk /dev/sdb
+   26  sudo partprobe /dev/sdn
+   27  sudo partprobe /dev/sdb
+   28  lsblk /dev/sdb
+   29  sudo mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   30  sudo blkid /dev/sdb1
+   31  sudo mkdir -p /mephi-web
+   32  grep -q 'LABEL=MEPHI_WEB' /etc/fstab || echo 'LABEL=MEPHI_WEB /mephi_web ext4 0 0' | sudo tee -a /etc/fstab 
+   33  grep me[hi /etc/fstab 
+   34  grep mephi /etc/fstab 
+   35  sudo sed -i 's|^LABEL=MEPHI_WEB /mephi-web ext4 0 0$|LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 0|' /etc/fstab 
+   36  grep mephi /etc/fstab 
+   37  sudo /etc/fstab
+   38  sudo vim /etc/fstab
+   39  vi
+   40  sudo vi /etc/fstab
+   41  grep mephi /etc/fstab 
+   42  sudo systemctl daemon-reload 
+   43  sudo mount /mephi-web/
+   44  sudo mount /mephi-web
+   45  vi /etc/fstab 
+   46  sudo vi /etc/fstab 
+   47  grep mephi /etc/fstab
+   48  sudo systemctl daemon-reload 
+   49  sudo mount /mephi-web/
+   50  findmnt /mephi-web 
+   51  df -h /mephi-web/
+   52  sudo systemctl enable nginx --now
+   53  systemctl is-active nginx
+   54  systemctl is-enabled nginx
+   55  systemctl status nginx --no-pager 
+   56  curl http://localhost/
+   57  journalctl -u nginx -b > ~/journalctl.out
+   58  tail -n 20 ~/journalctl.out 
+   59  sudo groupadd -g 5500 developers
+   60  sudo useradd -m -u 5501 -g 5500 -G developers -s /bin/bash user1
+   61  sudo useradd -m -u 5502 -g 5500 -G developers -s /bin/bash user2
+   62  sudo useradd -m -u 5503 -g 5500 -G developers -s /bin/bash user3
+   63  sudo groupadd -g 4444 curators
+   64  sudo useradd -u 5504 -g 4444 -G curators  -s /sbin/nologin curator1
+   65  sudo useradd -u 5505 -g 4444 -G curators  -s /sbin/nologin curator2
+   66  id user1
+   67  id user2
+   68  id user3
+   69  id curator1
+   70  id curator2
+   71  sudo passwd user1
+   72  sudo passwd user2
+   73  sudo passwd user3
+   74  sudo passwd curator1
+   75  sudo passwd curator2
+   76  sudo mkdir -p /data/mephi-2026
+   77  sudo chown root:developers /data/mephi-2026/
+   78  sudo chmod 2770 /data/mephi-2026/
+   79  sudo setfacl -m g:curators:rx /data/mephi-2026/
+   80  sudo setfacl -d -m u::rwx,g::rwx,g:curators:rx,o::--- /data/mephi-2026
+   81  ls -ld /data/mephi-2026/
+   82  getfacl /data/mephi-2026/
+   83  ls -l /usr/sbin/tcpdump 
+   84  getcap /usr/sbin/tcpdump 
+   85  sudo setcap cap_net_raw,cap_net_admin=ep /usr/sbin/tcpdump 
+   86  getcap /usr/sbin/tcpdump 
+   87  sudo -u user1 tcpdump -c 3 -ni any
+   88  getenforce 
+   89  grep ^SELINUX /etc/selinux/config 
+   90  grep -nE "listen|server_name|root" /etc/nginx/nginx.conf
+   91  sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
+   92  sudo sed -i 's|root[[:space:]]*/usr/share/nginx/html;|root /mephi-web;|' /etc/nginx/nginx.conf
+   93  grep -n "root" /etc/nginx/nginx.conf
+   94  sudo nginx -t
+   95  sudo dnf install -y policycoreutils-python-utils
+   96  sudo semanage fcontext -a -t httpd_sys_content_t "/mephi-web(/.*)?"
+   97  sudo restorecon -Rv /mephi-web/
+   98  ls -Zd /mephi-web/
+   99  systemctl is-active firewal1d && sudo firewall-cmd --permanent --add-service=http && sudo firewall-cmd --reload
+  100  sudo firewall-cmd --list-services
+  101  sudo dnf install -y firewalld
+  102  sudo systemctl enable --now firewalld
+  103  sudo firewall-cmd --permanent -add-service=http
+  104  sudo firewall-cmd --permanent --add-service=http
+  105  sudo forewall-cmd --reload
+  106  sudo firewall-cmd --reload
+  107  sudo firewall-cmd --list-services
+  108  sudo systemctl restart nginx
+  109  systemctl status nginx --no-pager
+  110  curl http://localhost/
+  111  getent passwd curator1 curator2
+  112  sudo su - curator1
+  113  sudo su -u curator1
+  114  sudo su curator1
+  115  sudo sed -i 's/^#\?[[:space:]]*minlen.*/minlen = 12/' /etc/security/pwquality.conf
+  116  grep -q '^minlen' /etc/security/pwquality.conf || echo 'minlen = 12' | sudo tee -a /etc/security/pwquality.conf
+  117  grep '^minlen' /etc/security/pwquality.conf
+  118  ls /etc/security/pwquality.conf.d/
+  119  sudo sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS 90/' /etc/login.defs 
+  120  grep PASS_MAX_DAYS /etc/login.defs 
+  121  sudo chage -M root eugenii user1 user2 user3 curator1 curator2
+  122  sudo chage -M 90 root eugenii user1 user2 user3 curator1 curator2
+  123  sudo chage -M 90 root eugeni user1 user2 user3 curator1 curator2
+  124  sudo chage -M 90 root eugenii user1 user2 user3 curator1 curator2
+  125  sudo chage --maxdays 90 root eugenii user1 user2 user3 curator1 curator2
+  126  sudo chage --maxdays 90 root 
+  127  sudo chage --maxdays 90 eugenii 
+  128  sudo chage --maxdays 90 user1
+  129  sudo chage --maxdays 90 user2
+  130  sudo chage --maxdays 90 user3
+  131  sudo chage -l root
+  132  sudo chage -l eugenii
+  133  sudo chage -l user1
+  134  sudo chage -l user2
+  135  sudo chage -l user3
+  136  sudo chage -l curator1
+  137  sudo chage --maxdays 90 curator1
+  138  sudo chage --maxdays 90 curator2
+  139  sudo chage -l curator1
+  140  sudo chage -l curator2
+  141  echo 'Hello from Student: 247222' | sudo tee /mephi-web/index.html
+  142  ls -lZ /mephi-web/
+  143  curl http://localhost/
+  144  wget -qO- http://localhost/
+  145  sudo reboot
+  146  findmnt /mephi-web 
+  147  systemctl is-active nginx
+  148  systemctl is-enabled nginx
+  149  getenforce
+  150  curl http://localhost/
+  151  sudo -u user1 tcpdump  -c -2 -ni any
+  152  sudo -u user1 tcpdump  -c 2 -ni any
+  153  ll
+  154  ping -c 4 8.8.8.8 > ~/ping.out
+  155  cat ./ping.out 
+  156  stat /data/mephi-2026/ > ~/getcap.out
+  157  dnf history > ~/dnf.out 
+  158  journalctl -u nginx -b > ~/journalctl.out 
+  159  getenforce > ~/getenforce.out
+  160  stat /mephi-web >> ~/stat.out
+  161  curl http://localhost/ > 
+  162  curl http://localhost/ > ~/curl.out
+  163  sudo cat /etc/fstab > ~/fstab
+  164  sudo cat /etc/passwd > ~/passwd
+  165  sudo cat /etc/shadow > ~/shadow
+  166  sudo cat /etc/group > ~/group
+  167  sudo cat /etc/security/pwquality.conf > ~/pwquality.conf
+  168  ls -la /data/mephi-2026/
+  169  sudo ls -la /data/mephi-2026/
+  170  sudo -u user1 sh -c 'echo "создал user1" /data/mephi-2026/report.txt'
+  171  sudo -u user2 sh -c 'echo "правка user2" /data/mephi-2026/report.txt'
+  172  sudo -u user3 cat /data/mephi-2026/report.txt
+  173  getfacl /data/mephi-2026/report.txt
+  174  sudo getfacl /data/mephi-2026/report.txt
+  175  sudo -u user1 sh -c 'echo "создал user1" > /data/mephi-2026/report.txt'
+  176  sudo -u user2 sh -c 'echo "правка user2" >> /data/mephi-2026/report.txt'
+  177  sudo -u user3 cat /data/mephi-2026/report.txt
+  178  sudo -u curator1 cat /data/mephi-2026/report.txt
+  179  sudo -u curator1 sh -c 'echo "попытка записи" >> data/mephi-2026/report.txt'
+  180  ls -l /data/mephi-2026/
+  181  sudo getfacl /data/mephi-2026/report.txt
+  182  getfacl /data/mephi-2026 > ~/getfacl.out
+  183  getfacl /data/mephi-2026/report.txt >> ~/getfacl.out 
+  184  sudo getfacl /data/mephi-2026/report.txt >> ~/getfacl.out 
+  185  cat ~/getfacl.out 
+  186  sudo chage -l user1 > ~/chage.out
+  187  sudo chage -l user2 >> ~/chage.out
+  188  sudo chage -l user3 >> ~/chage.out
+  189  sudo chage -l curator1 >> ~/chage.out
+  190  sudo chage -l curator2 >> ~/chage.out
+  191  cat ~/chage.out 
+  192  ls -lZ /mephi-web/ > ~/lsz.out
+  193  systemctl status nginx --no-pager > ~/nginx_status.out
+  194  history > ~/history.out
